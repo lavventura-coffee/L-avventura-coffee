@@ -20,10 +20,10 @@
     .wrap{width:min(1160px,calc(100% - 32px));margin:auto}
     .topline{height:5px;background:var(--coffee)}
     header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
-    .brand strong{font-family:Georgia,serif;font-size:20px;letter-spacing:.035em;font-weight:600}
-    .brand small{font-size:10px;letter-spacing:.22em;color:var(--muted)}
+    .nav{height:84px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;text-decoration:none;color:var(--ink);min-width:0}
+    .brand img{display:block;height:72px;width:auto;max-width:min(34vw,82px);object-fit:contain}
+    header{background:rgba(255,239,209,.96)}
     .cart-button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13px}
     .count{background:var(--coffee);color:white;min-width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px}
     .hero{padding:28px 0 18px}
@@ -109,9 +109,8 @@
   <div class="topline"></div>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#">
-        <strong>L'avventura coffee</strong>
-        <small>奇 遇 咖 啡</small>
+      <a class="brand" href="#" aria-label="L'avventura coffee 奇遇咖啡首頁">
+        <img src="assets/logo.png" alt="L'avventura coffee 奇遇咖啡 LOGO">
       </a>
       <button class="cart-button" id="openCart" aria-label="開啟購物車">購物車 <span class="count" id="cartCount">0</span></button>
     </div>
@@ -184,16 +183,10 @@
   </div>
   <div class="toast" id="toast"></div>
 
+  <script src="products.js"></script>
   <script>
-    // 商品資料先以目前已知品項建立；正式上線前可再補重量、照片、庫存及完整風味。
-    const productsData = [
-      {id:"br-hilara",name:"巴西｜喜拉拉",country:"巴西",region:"喜拉拉",process:"日曬",roast:"中焙",type:"咖啡豆",price:300,notes:"榛果、杏仁、焦糖",tag:"日常配方"},
-      {id:"id-mandheling",name:"印尼｜羅波納・曼特寧 G1",country:"印尼",region:"羅波納",process:"濕剝處理",roast:"中深焙",type:"咖啡豆",price:330,notes:"甘草、黑巧克力、檀香、黑糖",tag:"醇厚風味"},
-      {id:"gt-goddess",name:"瓜地馬拉｜豐饒女神",country:"瓜地馬拉",region:"未提供",process:"水洗",roast:"淺中焙",type:"咖啡豆",price:330,notes:"橙香、梨子、榛果",tag:"清爽果甜"},
-      {id:"th-strawberry",name:"泰國｜清萊 Srima 草莓奶昔",country:"泰國",region:"清萊",process:"雙重厭氧蜜處理",roast:"依批次",type:"特殊處理",price:500,notes:"草莓、奶昔、草莓果醬",tag:"特殊處理"},
-      {id:"co-bloody",name:"哥倫比亞｜Bloody Mary",country:"哥倫比亞",region:"未提供",process:"CO₂ 高壓厭氧蜜處理",roast:"依批次",type:"特殊處理",price:550,notes:"草莓汁、草莓果醬、黑李",tag:"特殊處理"},
-      {id:"co-peach",name:"哥倫比亞｜十里桃花",country:"哥倫比亞",region:"未提供",process:"CO₂ 高壓厭氧蜜處理",roast:"依批次",type:"特殊處理",price:600,notes:"玫瑰、白桃、荔枝",tag:"特殊處理"}
-    ];
+    // 商品資料存放於 products.js；此處負責網站顯示與購物車功能。
+    const productsData = window.productsData || [];
     const $ = id => document.getElementById(id);
     let cart = JSON.parse(localStorage.getItem("lavventura_cart") || "[]");
     const money = n => "NT$" + Number(n).toLocaleString("zh-TW");
