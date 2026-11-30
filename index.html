@@ -3,268 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f2eb">
-  <title>L'avventura coffee｜精品咖啡豆</title>
-  <meta name="description" content="L'avventura coffee 奇遇咖啡｜精品咖啡豆、手沖與義式皆適用。">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>L'avventura coffee｜奇遇咖啡</title>
+  <meta name="description" content="L'avventura coffee 奇遇咖啡｜從樹上到杯中的旅程，每個環節都是場奇遇。探索精品咖啡豆、濾掛與冰釀。">
   <style>
-    :root{
-      --paper:#f7f4ee;--surface:#fffdf9;--ink:#29251f;--muted:#81796e;
-      --line:#e8e1d6;--coffee:#634a35;--coffee2:#8b6b4d;--soft:#eee7dc;
-      --shadow:0 12px 34px rgba(55,42,29,.08);--radius:18px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
-    button,input,select{font:inherit}
-    button{cursor:pointer}
-    .wrap{width:min(1160px,calc(100% - 32px));margin:auto}
-    .topline{height:5px;background:var(--coffee)}
-    header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav{height:84px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .brand{display:flex;align-items:center;text-decoration:none;color:var(--ink);min-width:0}
-    .brand img{display:block;height:72px;width:auto;max-width:min(34vw,82px);object-fit:contain}
-    header{background:rgba(255,239,209,.96)}
-    .cart-button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13px}
-    .count{background:var(--coffee);color:white;min-width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px}
-    .hero{padding:28px 0 18px}
-    .hero-inner{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 22px;display:grid;gap:14px;position:relative;overflow:hidden}
-    .eyebrow{font-size:10px;letter-spacing:.22em;color:var(--coffee2);font-weight:700}
-    h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(28px,6vw,44px);font-weight:500;line-height:1.15;margin:8px 0}
-    .hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
-    .hero-mark{position:absolute;right:18px;bottom:-18px;font-family:Georgia,serif;font-size:100px;color:#f0e9df;pointer-events:none}
-    .quick-info{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-    .quick-info span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--coffee)}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 14px}
-    .section-head h2{font-size:20px;margin:0;font-weight:650}
-    .section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
-    .search-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:14px 0}
-    .search{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;outline:none;font-size:13px}
-    .search:focus,select:focus{border-color:var(--coffee2)}
-    .filter-toggle{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0 14px;color:var(--coffee);font-size:12px}
-    .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
-    .filters select{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:11px 10px;font-size:12px;color:var(--ink);outline:none}
-    .filters.hidden{display:none}
-    .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .product{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0}
-    .product-art{aspect-ratio:1/1;background:linear-gradient(145deg,#e9e0d3,#f4eee5);display:grid;place-items:center;position:relative;overflow:hidden}
-    .product-art:before{content:"";position:absolute;width:72%;height:72%;border-radius:50%;background:rgba(255,255,255,.24);filter:blur(1px)}
-    .bean-bag{position:relative;width:38%;height:62%;background:linear-gradient(90deg,#45382d,#6a5542 48%,#3f332a);border-radius:7px 7px 12px 12px;box-shadow:8px 10px 18px rgba(49,37,26,.18);transform:rotate(-3deg)}
-    .bean-bag:before{content:"";position:absolute;top:-5px;left:0;right:0;height:10px;background:#34291f;border-radius:3px}
-    .bean-label{position:absolute;left:8%;right:8%;top:27%;height:45%;background:#eee6d9;color:#493a2d;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px}
-    .bean-label b{font-family:Georgia,serif;font-size:clamp(7px,2vw,11px);line-height:1.2}
-    .bean-label small{font-size:6px;letter-spacing:.08em;margin-top:4px}
-    .product-tag{position:absolute;top:10px;left:10px;background:rgba(255,253,249,.9);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:5px 8px;font-size:9px;color:var(--coffee)}
-    .product-body{padding:12px;display:flex;flex-direction:column;flex:1}
-    .origin{font-size:10px;color:var(--coffee2);letter-spacing:.08em}
-    .product h3{font-size:14px;line-height:1.4;margin:5px 0 6px;font-weight:650}
-    .notes{font-size:10px;line-height:1.6;color:var(--muted);min-height:32px}
-    .meta{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0}
-    .meta span{font-size:9px;background:#f2eee7;color:#685747;border-radius:5px;padding:4px 6px}
-    .price-line{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:auto;padding-top:5px}
-    .price{font-size:16px;font-weight:700;color:var(--coffee)}
-    .price small{font-size:9px;font-weight:400;color:var(--muted)}
-    .add{width:100%;margin-top:10px;background:var(--coffee);color:white;border:0;border-radius:10px;padding:10px;font-size:12px}
-    .add:active{transform:scale(.98)}
+    :root{--paper:#f7f4ee;--surface:#fffdf9;--ink:#29251f;--muted:#81796e;--line:#e8e1d6;--coffee:#634a35;--coffee2:#8b6b4d;--soft:#eee7dc;--shadow:0 12px 34px rgba(55,42,29,.08);--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}.topline{height:5px;background:var(--coffee)}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,239,209,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;text-decoration:none;color:var(--ink);min-width:0}.brand img{display:block;height:66px;width:auto;max-width:min(34vw,82px);object-fit:contain}
+    .nav-note{font-family:Georgia,serif;color:var(--coffee);font-size:13px;letter-spacing:.04em}
+    .hero{padding:22px 0 18px}.hero-inner{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 22px;display:grid;gap:14px;position:relative;overflow:hidden}
+    .eyebrow{font-size:10px;letter-spacing:.22em;color:var(--coffee2);font-weight:700}h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(30px,6vw,48px);font-weight:500;line-height:1.15;margin:8px 0 10px;color:var(--coffee)}
+    .mission{margin:0;color:var(--ink);font-family:"Noto Serif TC",serif;font-size:clamp(15px,2.8vw,19px);line-height:1.9;letter-spacing:.04em}.hero-desc{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.9}
+    .hero-mark{position:absolute;right:18px;bottom:-24px;font-family:Georgia,serif;font-size:120px;color:#f0e9df;pointer-events:none}.hero-copy{position:relative;z-index:1}.quick-info{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.quick-info span{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:var(--coffee)}
+    .primary-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--coffee);color:#fff;text-decoration:none;border:0;border-radius:999px;padding:13px 22px;font-size:13px;font-weight:650;box-shadow:0 5px 14px rgba(66,47,30,.12);transition:transform .15s,background .15s}.primary-cta:hover{background:#4f3929;transform:translateY(-1px)}.hero-actions{display:flex;gap:10px;margin-top:18px;width:min(100%,460px)}.hero-cta{margin-top:0;flex:1;min-width:0}.line-cta{display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;border:1px solid #d8cbb9;border-radius:999px;color:var(--coffee);background:#fffdf9;font-size:12px;font-weight:650;padding:12px 14px;white-space:nowrap}.line-cta:hover{background:#f2eee7}.hero-line{flex:1;flex-direction:column;line-height:1.25}.hero-line span{font-size:10px;font-weight:500;color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 14px}.section-head h2{font-size:20px;margin:0;font-weight:650}.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+    .search-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:14px 0}.search{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;outline:none;font-size:13px}.search:focus,select:focus{border-color:var(--coffee2)}
+    .filter-toggle{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:0 14px;color:var(--coffee);font-size:12px}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}.filters select{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:11px 10px;font-size:12px;color:var(--ink);outline:none}.filters.hidden{display:none}
+    .product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+    .product-art{aspect-ratio:1/1;background:linear-gradient(145deg,#e9e0d3,#f4eee5);display:grid;place-items:center;position:relative;overflow:hidden}.product-art:before{content:"";position:absolute;width:72%;height:72%;border-radius:50%;background:rgba(255,255,255,.24);filter:blur(1px)}
+    .bean-bag{position:relative;width:38%;height:62%;background:linear-gradient(90deg,#45382d,#6a5542 48%,#3f332a);border-radius:7px 7px 12px 12px;box-shadow:8px 10px 18px rgba(49,37,26,.18);transform:rotate(-3deg)}.bean-bag:before{content:"";position:absolute;top:-5px;left:0;right:0;height:10px;background:#34291f;border-radius:3px}.bean-label{position:absolute;left:8%;right:8%;top:27%;height:45%;background:#eee6d9;color:#493a2d;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4px}.bean-label b{font-family:Georgia,serif;font-size:clamp(7px,2vw,11px);line-height:1.2}.bean-label small{font-size:6px;letter-spacing:.08em;margin-top:4px}
+    .product-tag{position:absolute;top:10px;left:10px;background:rgba(255,253,249,.9);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:5px 8px;font-size:9px;color:var(--coffee)}.product-body{padding:12px;display:flex;flex-direction:column;flex:1}.origin{font-size:10px;color:var(--coffee2);letter-spacing:.08em}.product h3{font-size:14px;line-height:1.4;margin:5px 0 6px;font-weight:650}.notes{font-size:10px;line-height:1.6;color:var(--muted);min-height:32px}.meta{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0}.meta span{font-size:9px;background:#f2eee7;color:#685747;border-radius:5px;padding:4px 6px}
+    .spec-label{font-size:10px;color:var(--muted);margin:5px 0}.spec-select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 9px;font-size:11px;color:var(--ink);outline:none}.price-panel{margin-top:9px;padding:10px;border-radius:11px;background:#f5f0e8;display:flex;align-items:end;justify-content:space-between;gap:8px}.price{font-size:18px;font-weight:750;color:var(--coffee);white-space:nowrap}.price small{font-size:9px;font-weight:400;color:var(--muted)}.unit-note{font-size:9px;color:var(--muted);line-height:1.5;text-align:right}.format-note{font-size:9px;line-height:1.6;color:var(--muted);margin-top:8px}
     .empty{grid-column:1/-1;padding:32px 16px;text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13px}
-    footer{margin:34px 0 90px;padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.9}
-    .footer-brand{font-family:Georgia,serif;color:var(--coffee);font-size:17px}
-    .bottom-bar{position:fixed;z-index:25;bottom:0;left:0;right:0;background:rgba(255,253,249,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 16px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}
-    .bottom-inner{width:min(1160px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .bottom-total{font-size:11px;color:var(--muted)}.bottom-total strong{display:block;color:var(--ink);font-size:16px}
-    .view-cart{background:var(--coffee);color:white;border:0;border-radius:999px;padding:12px 22px;font-size:12px}
-    .drawer-backdrop{position:fixed;inset:0;background:rgba(30,24,18,.38);z-index:40;display:none}
-    .drawer-backdrop.open{display:block}
-    .drawer{position:absolute;right:0;top:0;height:100%;width:min(460px,100%);background:var(--paper);padding:20px;overflow:auto;box-shadow:var(--shadow)}
-    .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
-    .drawer-head h2{font-size:19px;margin:0}
-    .close{border:1px solid var(--line);background:var(--surface);width:36px;height:36px;border-radius:50%;font-size:18px}
-    .cart-list{padding:12px 0}
-    .cart-item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
-    .cart-item strong{font-size:13px}.cart-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-    .qty{display:flex;align-items:center;gap:8px}
-    .qty button{width:27px;height:27px;border:1px solid var(--line);background:var(--surface);border-radius:50%}
-    .cart-summary{border-top:1px solid var(--line);padding-top:14px}
-    .sumline{display:flex;justify-content:space-between;margin:8px 0;font-size:12px}
-    .sumline.total{font-size:17px;font-weight:700;color:var(--coffee)}
-    .form{display:grid;gap:9px;margin-top:18px}
-    .form label{font-size:11px;color:var(--muted)}
-    .form input,.form textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:11px;font-size:13px;margin-top:5px}
-    .form textarea{min-height:68px;resize:vertical}
-    .checkout{background:var(--coffee);color:white;border:0;border-radius:11px;padding:13px;font-size:13px}
-    .hint{font-size:10px;line-height:1.7;color:var(--muted)}
-    .toast{position:fixed;left:50%;bottom:82px;transform:translate(-50%,12px);background:#302820;color:white;padding:10px 16px;border-radius:999px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:60;white-space:nowrap}
-    .toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(min-width:720px){
-      .hero-inner{padding:42px 44px;min-height:210px;align-content:center}
-      .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-      .product-body{padding:16px}
-      .product h3{font-size:16px}
-      .filters{grid-template-columns:repeat(4,minmax(0,1fr))}
-      .bottom-bar{padding-left:24px;padding-right:24px}
-    }
-    @media(min-width:1020px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-inner{grid-template-columns:1fr auto;align-items:center}.hero-mark{font-size:150px;right:8%}}
+    footer{margin:34px 0 88px;padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.9}.footer-brand{font-family:Georgia,serif;color:var(--coffee);font-size:17px}
+    .bottom-bar{position:fixed;z-index:25;bottom:0;left:0;right:0;background:rgba(255,253,249,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 16px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}.bottom-inner{width:min(1160px,100%);display:flex;align-items:center;gap:8px;justify-content:center}.bottom-cta{flex:5;max-width:560px;min-width:0}.bottom-line{flex:1;min-width:0;padding:13px 4px;font-size:10px}
+    @media(min-width:720px){.hero-inner{padding:42px 44px;min-height:250px;align-content:center}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.product-body{padding:16px}.product h3{font-size:16px}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.bottom-bar{padding-left:24px;padding-right:24px}}
+    @media(min-width:1020px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-inner{grid-template-columns:1fr auto;align-items:center}.hero-mark{font-size:160px;right:8%}}
   </style>
 </head>
 <body>
   <div class="topline"></div>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#" aria-label="L'avventura coffee 奇遇咖啡首頁">
-        <img src="assets/logo.png" alt="L'avventura coffee 奇遇咖啡 LOGO">
-      </a>
-      <button class="cart-button" id="openCart" aria-label="開啟購物車">購物車 <span class="count" id="cartCount">0</span></button>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero">
-      <div class="hero-inner">
-        <div>
-          <div class="eyebrow">SPECIALTY COFFEE · BEANS</div>
-          <h1>找到喜歡的<br>那一杯咖啡。</h1>
-          <p>手沖與義式皆適用。挑選喜歡的產區、處理法與風味，<br>把日常沖煮變成一場小小奇遇。</p>
-          <div class="quick-info"><span>手工二次挑豆</span><span>新鮮烘焙</span><span>手沖／義式通用</span></div>
-        </div>
-        <div class="hero-mark">L'</div>
-      </div>
-    </section>
-
+  <header><div class="wrap nav"><a class="brand" href="#top" aria-label="L'avventura coffee 奇遇咖啡首頁"><img src="assets/logo.png" alt="L'avventura coffee 奇遇咖啡 LOGO"></a><span class="nav-note">Coffee · A little adventure</span></div></header>
+  <main class="wrap" id="top">
+    <section class="hero"><div class="hero-inner"><div class="hero-copy">
+      <div class="eyebrow">SPECIALTY COFFEE · L'AVVENTURA</div>
+      <h1>L'avventura coffee</h1>
+      <p class="mission">從樹上到杯中的旅程，<br>每個環節都是場奇遇。</p>
+      <p class="hero-desc">探索每一款咖啡的產地、處理與風味，讓日常中的每一杯，都有值得分享的奇遇。</p>
+      <div class="quick-info"><span>手工二次挑豆</span><span>新鮮烘焙</span><span>手沖／義式通用</span></div>
+      <div class="hero-actions"><a class="primary-cta hero-cta" href="https://myship.7-11.com.tw/general/detail/GM2606291940803" target="_blank" rel="noopener">前往賣貨便下單 <span aria-hidden="true">↗</span></a><a class="line-cta hero-line" href="https://line.me/R/ti/p/@851aqrtj?oat_content=url&ts=03051350" target="_blank" rel="noopener" aria-label="加入官方 LINE 好友">官方 LINE <span>@851aqrtj</span></a></div>
+    </div><div class="hero-mark">L'</div></div></section>
     <section>
-      <div class="section-head">
-        <div><h2>咖啡商品</h2><p>依照喜歡的風味，找到你的日常配方</p></div>
-        <span id="resultCount" style="font-size:11px;color:var(--muted)"></span>
-      </div>
-      <div class="search-row">
-        <input class="search" id="search" type="search" placeholder="搜尋咖啡名稱、產區或風味…">
-        <button class="filter-toggle" id="toggleFilters">篩選＋</button>
-      </div>
-      <div class="filters" id="filters">
-        <select id="country"><option value="">所有國家</option></select>
-        <select id="process"><option value="">所有處理法</option></select>
-        <select id="roast"><option value="">所有焙度</option></select>
-        <select id="type"><option value="">所有商品</option><option value="咖啡豆">咖啡豆</option><option value="特殊處理">特殊處理</option></select>
-      </div>
+      <div class="section-head"><div><h2>探索咖啡豆單</h2><p>切換規格，即時查看各品項對應價格</p></div><span id="resultCount" style="font-size:11px;color:var(--muted)"></span></div>
+      <div class="search-row"><input class="search" id="search" type="search" placeholder="搜尋咖啡名稱、產區或風味…"><button class="filter-toggle" id="toggleFilters">篩選＋</button></div>
+      <div class="filters" id="filters"><select id="country"><option value="">所有國家</option></select><select id="roast"><option value="">所有焙度</option></select><select id="type"><option value="">所有商品</option><option value="咖啡豆">咖啡豆</option><option value="特殊處理">特殊處理</option></select></div>
       <div class="product-grid" id="products"></div>
     </section>
-
-    <footer>
-      <div class="footer-brand">L'avventura coffee</div>
-      <div>從樹上到杯中的旅程，每個環節都是場奇遇。</div>
-      <div>豆皮咖啡工作室｜食品業者登錄字號 E202320860000</div>
-      <div>商品資訊與庫存以實際確認為準。訂單成立後一般出貨時間約 3–5 個工作天。</div>
-      <div style="margin-top:8px">© L'avventura coffee. All rights reserved.</div>
-    </footer>
+    <footer><div class="footer-brand">L'avventura coffee</div><div>豆皮咖啡工作室｜食品業者登錄字號 E202320860000</div><div>商品資訊與庫存以實際確認為準。訂單成立後一般出貨時間約 3–5 個工作天。</div><div style="margin-top:8px">© L'avventura coffee. All rights reserved.</div></footer>
   </main>
-
-  <div class="bottom-bar">
-    <div class="bottom-inner">
-      <div class="bottom-total">購物車小計<strong id="barTotal">NT$0</strong></div>
-      <button class="view-cart" id="viewCart">查看購物車・<span id="barCount">0</span></button>
-    </div>
-  </div>
-
-  <div class="drawer-backdrop" id="backdrop">
-    <aside class="drawer" role="dialog" aria-modal="true" aria-label="購物車">
-      <div class="drawer-head"><h2>購物車</h2><button class="close" id="closeCart" aria-label="關閉">×</button></div>
-      <div class="cart-list" id="cartList"></div>
-      <div class="cart-summary">
-        <div class="sumline"><span>商品小計</span><strong id="subtotal">NT$0</strong></div>
-        <div class="sumline total"><span>總計</span><strong id="total">NT$0</strong></div>
-      </div>
-      <form class="form" id="orderForm">
-        <label>收件人姓名<input required name="name" autocomplete="name" placeholder="請填寫姓名"></label>
-        <label>聯絡電話<input required name="phone" inputmode="tel" autocomplete="tel" placeholder="請填寫手機號碼"></label>
-        <label>Email（選填）<input name="email" type="email" autocomplete="email" placeholder="方便接收訂單資訊"></label>
-        <label>訂單備註（選填）<textarea name="note" placeholder="例如：希望的烘焙日期、沖煮需求…"></textarea></label>
-        <button class="checkout" type="submit">產生訂單內容</button>
-        <p class="hint">目前為網站測試版：送出後會產生可複製的訂單文字，尚未連接正式收款、物流或賣貨便。請勿將此測試版當成已啟用的正式結帳服務。</p>
-      </form>
-    </aside>
-  </div>
-  <div class="toast" id="toast"></div>
-
+  <div class="bottom-bar"><div class="bottom-inner"><a class="primary-cta bottom-cta" href="https://myship.7-11.com.tw/general/detail/GM2606291940803" target="_blank" rel="noopener">前往賣貨便下單 <span aria-hidden="true">↗</span></a><a class="line-cta bottom-line" href="https://line.me/R/ti/p/@851aqrtj?oat_content=url&ts=03051350" target="_blank" rel="noopener" aria-label="加入官方 LINE 好友">LINE</a></div></div>
   <script src="products.js"></script>
   <script>
-    // 商品資料存放於 products.js；此處負責網站顯示與購物車功能。
     const productsData = window.productsData || [];
     const $ = id => document.getElementById(id);
-    let cart = JSON.parse(localStorage.getItem("lavventura_cart") || "[]");
     const money = n => "NT$" + Number(n).toLocaleString("zh-TW");
-    const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const SPEC_OPTIONS = [
+      {key:"roasted",label:"熟豆半磅（227g）",unit:"每包 227g"},
+      {key:"drip",label:"濾掛10包（11g裝）",unit:"每組 10 包，每包 11g"},
+      {key:"coldbrew",label:"冰釀包10包（15g裝）",unit:"每組 10 包，每包 15g"},
+      {key:"green",label:"生豆500g",unit:"每包 500g"}
+    ];
+    const selectedSpecs = {};
     function fillFilters(){
-      const sets = [["country","country"],["process","process"],["roast","roast"]];
-      sets.forEach(([id,key])=>{
-        [...new Set(productsData.map(p=>p[key]))].sort().forEach(v=>{
-          const o=document.createElement("option");o.value=v;o.textContent=v;$(id).appendChild(o);
-        });
+      [["country","country"],["roast","roast"]].forEach(([id,key])=>{
+        [...new Set(productsData.map(p=>p[key]).filter(Boolean))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$(id).appendChild(o)});
       });
     }
     function renderProducts(){
       const q=$("search").value.trim().toLowerCase();
-      const list=productsData.filter(p=>
-        (!q || [p.name,p.country,p.region,p.process,p.roast,p.notes].join(" ").toLowerCase().includes(q)) &&
-        (!$("country").value || p.country===$("country").value) &&
-        (!$("process").value || p.process===$("process").value) &&
-        (!$("roast").value || p.roast===$("roast").value) &&
-        (!$("type").value || p.type===$("type").value)
-      );
+      const list=productsData.filter(p=>(!q||[p.name,p.country,p.region,p.process,p.roast,p.notes].join(" ").toLowerCase().includes(q))&&(!$('country').value||p.country===$('country').value)&&(!$('roast').value||p.roast===$('roast').value)&&(!$('type').value||p.type===$('type').value));
       $("resultCount").textContent=`${list.length} 項商品`;
-      $("products").innerHTML=list.length?list.map(p=>`
-        <article class="product">
-          <div class="product-art"><span class="product-tag">${esc(p.tag)}</span><div class="bean-bag"><div class="bean-label"><b>L'avventura<br>coffee</b><small>${esc(p.country)}</small></div></div></div>
-          <div class="product-body">
-            <div class="origin">${esc(p.country)}${p.region!=="未提供"?" · "+esc(p.region):""}</div>
-            <h3>${esc(p.name)}</h3>
-            <div class="notes">${esc(p.notes)}</div>
-            <div class="meta"><span>${esc(p.process)}</span><span>${esc(p.roast)}</span></div>
-            <div class="price-line"><div class="price">${money(p.price)} <small>/ 售價待確認規格</small></div></div>
-            <button class="add" onclick="addToCart('${p.id}')">加入購物車</button>
-          </div>
-        </article>`).join(""):`<div class="empty">找不到符合條件的商品，試試其他篩選條件。</div>`;
+      $("products").innerHTML=list.length?list.map(p=>{
+        const available=SPEC_OPTIONS.filter(s=>p.specs && p.specs[s.key]!==undefined && p.specs[s.key]!==null);
+        const selected=available.some(s=>s.key===selectedSpecs[p.id])?selectedSpecs[p.id]:available[0].key;
+        selectedSpecs[p.id]=selected;
+        const spec=available.find(x=>x.key===selected);
+        const price=p.specs[selected];
+        return `<article class="product"><div class="product-art"><span class="product-tag">${esc(p.tag)}</span><div class="bean-bag"><div class="bean-label"><b>L'avventura<br>coffee</b><small>${esc(p.country)}</small></div></div></div><div class="product-body"><div class="origin">${esc(p.country)}${p.region?" · "+esc(p.region):""}</div><h3>${esc(p.name)}</h3><div class="notes">${esc(p.notes||"精選咖啡豆・依規格選擇喜愛的品項")}</div><div class="meta"><span>${esc(p.roast)}</span></div><label class="spec-label" for="spec-${esc(p.id)}">選擇商品規格</label><select class="spec-select" id="spec-${esc(p.id)}" onchange="changeSpec('${esc(p.id)}',this.value)">${available.map(s=>`<option value="${s.key}" ${s.key===selected?"selected":""}>${s.label}</option>`).join("")}</select><div class="price-panel"><div><div class="price">${money(price)}</div><small style="font-size:9px;color:var(--muted)">${spec.label}</small></div><div class="unit-note">${spec.unit}</div></div></div></article>`;
+      }).join(""):`<div class="empty">找不到符合條件的商品，試試其他篩選條件。</div>`;
     }
-    function save(){localStorage.setItem("lavventura_cart",JSON.stringify(cart));renderCartSummary()}
-    function addToCart(id){
-      const p=productsData.find(x=>x.id===id);const item=cart.find(x=>x.id===id);
-      if(item)item.qty++;else cart.push({id:p.id,qty:1});
-      save();toast("已加入購物車"); 
-    }
-    function changeQty(id,delta){
-      const item=cart.find(x=>x.id===id);if(!item)return;
-      item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
-      save();renderCart();
-    }
-    function getTotal(){return cart.reduce((s,i)=>{const p=productsData.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0)},0)}
-    function renderCartSummary(){
-      const qty=cart.reduce((s,i)=>s+i.qty,0),total=getTotal();
-      $("cartCount").textContent=qty;$("barCount").textContent=qty;
-      $("barTotal").textContent=money(total);$("subtotal").textContent=money(total);$("total").textContent=money(total);
-    }
-    function renderCart(){
-      $("cartList").innerHTML=cart.length?cart.map(i=>{
-        const p=productsData.find(x=>x.id===i.id);if(!p)return "";
-        return `<div class="cart-item"><div><strong>${esc(p.name)}</strong><small>${esc(p.process)}・${esc(p.roast)}<br>${money(p.price)} × ${i.qty}</small></div><div class="qty"><button type="button" onclick="changeQty('${p.id}',-1)">−</button><b>${i.qty}</b><button type="button" onclick="changeQty('${p.id}',1)">＋</button></div></div>`;
-      }).join(""):`<div class="empty">購物車目前是空的。<br>先挑選喜歡的咖啡吧！</div>`;
-      renderCartSummary();
-    }
-    function openCart(){$("backdrop").classList.add("open");renderCart();document.body.style.overflow="hidden"}
-    function closeCart(){$("backdrop").classList.remove("open");document.body.style.overflow=""}
-    function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
-    $("openCart").onclick=openCart;$("viewCart").onclick=openCart;$("closeCart").onclick=closeCart;
-    $("backdrop").addEventListener("click",e=>{if(e.target===$("backdrop"))closeCart()});
+    function changeSpec(id,key){selectedSpecs[id]=key;renderProducts();}
     $("search").addEventListener("input",renderProducts);
-    ["country","process","roast","type"].forEach(id=>$(id).addEventListener("change",renderProducts));
+    ["country","roast","type"].forEach(id=>$(id).addEventListener("change",renderProducts));
     $("toggleFilters").onclick=()=>{$("filters").classList.toggle("hidden");$("toggleFilters").textContent=$("filters").classList.contains("hidden")?"篩選＋":"收合篩選－"};
-    $("orderForm").addEventListener("submit",e=>{
-      e.preventDefault();
-      if(!cart.length){toast("購物車還沒有商品");return}
-      const data=new FormData(e.target);
-      const lines=cart.map(i=>{const p=productsData.find(x=>x.id===i.id);return `・${p.name}｜${p.process}｜${i.qty} 件｜${money(p.price*i.qty)}`}).join("\n");
-      const order=`L'avventura coffee 訂單需求\n\n${lines}\n\n商品小計：${money(getTotal())}\n收件人：${data.get("name")}\n電話：${data.get("phone")}\nEmail：${data.get("email")||"未提供"}\n備註：${data.get("note")||"無"}\n\n此為測試版訂單需求，尚未付款或成立正式訂單。`;
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(order).then(()=>alert("訂單文字已複製！目前請先貼給店家確認；這不是正式付款或出貨訂單。")).catch(()=>prompt("請複製以下訂單內容：",order));
-      }else prompt("請複製以下訂單內容：",order);
-    });
-    fillFilters();renderProducts();renderCartSummary();
+    fillFilters();renderProducts();
   </script>
 </body>
 </html>
