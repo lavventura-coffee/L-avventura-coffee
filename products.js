@@ -8,5 +8,5 @@ window.productsData = [
   {id:"th-strawberry",name:"草莓奶昔",country:"泰國",region:"清萊",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"",specs:{roasted:500,drip:460,coldbrew:570}},
   {id:"cr-blues",name:"布魯斯",country:"哥斯大黎加",region:"",roast:"淺中焙",type:"咖啡豆",tag:"淺中焙",notes:"",specs:{roasted:420,drip:420,coldbrew:520}},
   {id:"et-muscat-toffee",name:"麝香太妃",country:"衣索比亞",region:"",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"",specs:{roasted:500,drip:450,coldbrew:560}},
-  {id:"co-peach",name:"桃樂絲・蜜桃仙蹤",country:"哥倫比亞",region:"",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"",specs:{roasted:500,drip:450,coldbrew:560}}
+  {id:"co-peach",name:"桃樂絲・蜜桃仙蹤",country:"哥倫比亞",region:"密處理",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"水蜜桃荔枝帶點淡淡花香氣，入口猶如水蜜桃軟糖的風味甜，荔枝果茶伴隨著檸檬皮及白花香氣",specs:{roasted:500,drip:450,coldbrew:560}}
 ];
