@@ -56,7 +56,20 @@
   <div class="bottom-bar"><div class="bottom-inner"><a class="primary-cta bottom-cta" href="https://myship.7-11.com.tw/general/detail/GM2606291940803" target="_blank" rel="noopener">前往賣貨便下單 <span aria-hidden="true">↗</span></a><a class="line-cta bottom-line" href="https://line.me/R/ti/p/@851aqrtj?oat_content=url&ts=03051350" target="_blank" rel="noopener" aria-label="加入官方 LINE 好友">LINE</a></div></div>
   <script src="products.js"></script>
   <script>
-    const productsData = window.productsData || [];
+    // 若外部 products.js 未載入，使用內建豆單備援，避免整份商品列表消失。
+    const fallbackProductsData = [
+      {id:"id-ropona",name:"羅波納 G1",country:"印尼",region:"羅波納",roast:"中深焙",type:"咖啡豆",tag:"中深焙",notes:"",specs:{roasted:320,drip:380,coldbrew:450,green:430}},
+      {id:"gt-goddess",name:"豐饒女神",country:"瓜地馬拉",region:"",roast:"中焙",type:"咖啡豆",tag:"中焙",notes:"",specs:{roasted:320,drip:380,coldbrew:450,green:430}},
+      {id:"gt-jaguar-light",name:"美洲豹",country:"瓜地馬拉",region:"",roast:"淺中焙",type:"咖啡豆",tag:"淺中焙",notes:"",specs:{roasted:320,drip:380,coldbrew:450,green:430}},
+      {id:"gt-jaguar-medium",name:"美洲豹",country:"瓜地馬拉",region:"",roast:"中焙",type:"咖啡豆",tag:"中焙",notes:"",specs:{roasted:320,drip:380,coldbrew:450,green:430}},
+      {id:"th-strawberry",name:"草莓奶昔",country:"泰國",region:"清萊",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"",specs:{roasted:500,drip:460,coldbrew:570}},
+      {id:"cr-blues",name:"布魯斯",country:"哥斯大黎加",region:"",roast:"淺中焙",type:"咖啡豆",tag:"淺中焙",notes:"",specs:{roasted:420,drip:420,coldbrew:520}},
+      {id:"et-muscat-toffee",name:"麝香太妃",country:"衣索比亞",region:"",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"",specs:{roasted:500,drip:450,coldbrew:560}},
+      {id:"co-peach",name:"桃樂絲・蜜桃仙蹤",country:"哥倫比亞",region:"",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"",specs:{roasted:500,drip:450,coldbrew:560}}
+    ];
+    const productsData = Array.isArray(window.productsData) && window.productsData.length
+      ? window.productsData
+      : fallbackProductsData;
     const $ = id => document.getElementById(id);
     const money = n => "NT$" + Number(n).toLocaleString("zh-TW");
     const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
