@@ -58,14 +58,15 @@
   <script>
     // 若外部 products.js 未載入，使用內建豆單備援，避免整份商品列表消失。
     const fallbackProductsData = [
-      {id:"id-ropona",name:"羅波納 G1",country:"印尼",region:"羅波納",roast:"中深焙",type:"咖啡豆",tag:"中深焙",notes:"",specs:{roasted:320,drip:380,coldbrew:450,green:430}},
+      {id:"id-ropona",name:"羅波納 G1",country:"印尼",region:"濕剝",roast:"中深焙",type:"咖啡豆",tag:"厚實飽滿",notes:"厚實的奶油巧克力，帶上淡淡的草本香，再用焦糖收尾",specs:{roasted:320,drip:380,coldbrew:450,green:430}},
       {id:"gt-goddess",name:"豐饒女神",country:"瓜地馬拉",region:"",roast:"中焙",type:"咖啡豆",tag:"中焙",notes:"",specs:{roasted:320,drip:380,coldbrew:450,green:430}},
       {id:"gt-jaguar-light",name:"美洲豹",country:"瓜地馬拉",region:"",roast:"淺中焙",type:"咖啡豆",tag:"淺中焙",notes:"",specs:{roasted:320,drip:380,coldbrew:450,green:430}},
       {id:"gt-jaguar-medium",name:"美洲豹",country:"瓜地馬拉",region:"",roast:"中焙",type:"咖啡豆",tag:"中焙",notes:"",specs:{roasted:320,drip:380,coldbrew:450,green:430}},
       {id:"th-strawberry",name:"草莓奶昔",country:"泰國",region:"清萊",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"",specs:{roasted:500,drip:460,coldbrew:570}},
       {id:"cr-blues",name:"布魯斯",country:"哥斯大黎加",region:"",roast:"淺中焙",type:"咖啡豆",tag:"淺中焙",notes:"",specs:{roasted:420,drip:420,coldbrew:520}},
+      {id:"et-tscnn",name:"COE指揮家",country:"衣索比亞-耶加雪菲-沃卡.能客村",region:"水洗",roast:"淺焙",type:"咖啡豆",tag:"明亮花香",notes:"入口散發優雅白花香氣，蜂蜜般柔和甜韻貫穿杯中，明亮柑橘酸甜增添活潑層次，尾韻浮現清新的香草植物調性，風味細膩且平衡。",specs:{roasted:500,drip:450,coldbrew:560}},
       {id:"et-muscat-toffee",name:"麝香太妃",country:"衣索比亞",region:"",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"",specs:{roasted:500,drip:450,coldbrew:560}},
-      {id:"co-peach",name:"桃樂絲・蜜桃仙蹤",country:"哥倫比亞",region:"",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"",specs:{roasted:500,drip:450,coldbrew:560}}
+      {id:"co-peach",name:"桃樂絲蜜桃仙蹤",country:"哥倫比亞",region:"密處理",roast:"淺焙",type:"咖啡豆",tag:"淺焙",notes:"水蜜桃荔枝帶點淡淡花香氣，入口猶如水蜜桃軟糖的風味甜，荔枝果茶伴隨著檸檬皮及白花香氣",specs:{roasted:500,drip:450,coldbrew:560}}
     ];
     const productsData = Array.isArray(window.productsData) && window.productsData.length
       ? window.productsData
@@ -95,7 +96,7 @@
         selectedSpecs[p.id]=selected;
         const spec=available.find(x=>x.key===selected);
         const price=p.specs[selected];
-        return `<article class="product"><div class="product-art"><span class="product-tag">${esc(p.tag)}</span><div class="bean-bag"><div class="bean-label"><b>L'avventura<br>coffee</b><small>${esc(p.country)}</small></div></div></div><div class="product-body"><div class="origin">${esc(p.country)}${p.region?" · "+esc(p.region):""}</div><h3>${esc(p.name)}</h3><div class="notes">${esc(p.notes||"精選咖啡豆・依規格選擇喜愛的品項")}</div><div class="meta"><span>${esc(p.roast)}</span></div><label class="spec-label" for="spec-${esc(p.id)}">選擇商品規格</label><select class="spec-select" id="spec-${esc(p.id)}" onchange="changeSpec('${esc(p.id)}',this.value)">${available.map(s=>`<option value="${s.key}" ${s.key===selected?"selected":""}>${s.label}</option>`).join("")}</select><div class="price-panel"><div><div class="price">${money(price)}</div><small style="font-size:9px;color:var(--muted)">${spec.label}</small></div><div class="unit-note">${spec.unit}</div></div></div></article>`;
+        return `<article class="product"><div class="product-art"><span class="product-tag">${esc(p.tag)}</span><div class="bean-bag"><div class="bean-label"><b>L'avventura<br>coffee</b><small>${esc(p.name)}</small></div></div></div><div class="product-body"><div class="origin">${esc(p.country)}${p.region?" · "+esc(p.region):""}</div><h3>${esc(p.name)}</h3><div class="notes">${esc(p.notes||"精選咖啡豆・依規格選擇喜愛的品項")}</div><div class="meta"><span>${esc(p.roast)}</span></div><label class="spec-label" for="spec-${esc(p.id)}">選擇商品規格</label><select class="spec-select" id="spec-${esc(p.id)}" onchange="changeSpec('${esc(p.id)}',this.value)">${available.map(s=>`<option value="${s.key}" ${s.key===selected?"selected":""}>${s.label}</option>`).join("")}</select><div class="price-panel"><div><div class="price">${money(price)}</div><small style="font-size:9px;color:var(--muted)">${spec.label}</small></div><div class="unit-note">${spec.unit}</div></div></div></article>`;
       }).join(""):`<div class="empty">找不到符合條件的商品，試試其他篩選條件。</div>`;
     }
     function changeSpec(id,key){selectedSpecs[id]=key;renderProducts();}
