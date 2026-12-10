@@ -54,7 +54,7 @@
     <section>
       <div class="section-head"><div><h2>探索咖啡豆單</h2><p>切換規格，即時查看各品項對應價格</p></div><span id="resultCount" style="font-size:11px;color:var(--muted)"></span></div>
       <div class="search-row"><input class="search" id="search" type="search" placeholder="搜尋咖啡名稱、產區或風味…"><button class="filter-toggle" id="toggleFilters">篩選＋</button></div>
-      <div class="filters" id="filters"><select id="country"><option value="">所有國家</option></select><select id="roast"><option value="">所有焙度</option></select><select id="type"><option value="">所有商品</option><option value="咖啡豆">咖啡豆</option><option value="特殊處理">特殊處理</option></select></div>
+      <div class="filters" id="filters"><select id="country"><option value="">所有國家</option></select><select id="roast"><option value="">所有焙度</option></select><select id="process"><option value="">所有處理法</option></select></div>
       <div class="product-grid" id="products"></div>
     </section>
     <footer><div class="footer-brand">L'avventura coffee</div><div>豆皮咖啡工作室｜食品業者登錄字號 E202320860000</div><div>商品資訊與庫存以實際確認為準。訂單成立後一般出貨時間約 3–5 個工作天。</div><div style="margin-top:8px">© L'avventura coffee. All rights reserved.</div></footer>
@@ -87,14 +87,21 @@
       {key:"green",label:"生豆500g",unit:"每包 500g"}
     ];
     const selectedSpecs = {};
+    // 處理法獨立辨識：優先讀 process / processing；舊版資料若把處理法暫存在 region，也兼容常見處理法名稱。
+    const PROCESS_TERMS = /水洗|日曬|蜜處理|密處理|濕剝|乾剝|厭氧|雙重厭氧|乳酸|酵母|酒桶|二氧化碳|特殊發酵|水蜜/;
+    function getProcess(p){
+      const value = p.process || p.processing || (p.region && PROCESS_TERMS.test(p.region) ? p.region : "");
+      return String(value || "").trim();
+    }
     function fillFilters(){
       [["country","country"],["roast","roast"]].forEach(([id,key])=>{
         [...new Set(productsData.map(p=>p[key]).filter(Boolean))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$(id).appendChild(o)});
       });
+      [...new Set(productsData.map(getProcess).filter(Boolean))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$("process").appendChild(o)});
     }
     function renderProducts(){
       const q=$("search").value.trim().toLowerCase();
-      const list=productsData.filter(p=>(!q||[p.name,p.country,p.region,p.process,p.roast,p.notes].join(" ").toLowerCase().includes(q))&&(!$('country').value||p.country===$('country').value)&&(!$('roast').value||p.roast===$('roast').value)&&(!$('type').value||p.type===$('type').value));
+      const list=productsData.filter(p=>(!q||[p.name,p.country,p.region,getProcess(p),p.roast,p.notes].join(" ").toLowerCase().includes(q))&&(!$('country').value||p.country===$('country').value)&&(!$('roast').value||p.roast===$('roast').value)&&(!$('process').value||getProcess(p)===$('process').value));
       $("resultCount").textContent=`${list.length} 項商品`;
       $("products").innerHTML=list.length?list.map(p=>{
         const available=SPEC_OPTIONS.filter(s=>p.specs && p.specs[s.key]!==undefined && p.specs[s.key]!==null);
@@ -107,7 +114,7 @@
     }
     function changeSpec(id,key){selectedSpecs[id]=key;renderProducts();}
     $("search").addEventListener("input",renderProducts);
-    ["country","roast","type"].forEach(id=>$(id).addEventListener("change",renderProducts));
+    ["country","roast","process"].forEach(id=>$(id).addEventListener("change",renderProducts));
     $("toggleFilters").onclick=()=>{$("filters").classList.toggle("hidden");$("toggleFilters").textContent=$("filters").classList.contains("hidden")?"篩選＋":"收合篩選－"};
     fillFilters();renderProducts();
   </script>
