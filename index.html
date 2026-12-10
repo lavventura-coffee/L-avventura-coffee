@@ -87,21 +87,14 @@
       {key:"green",label:"生豆500g",unit:"每包 500g"}
     ];
     const selectedSpecs = {};
-    // 處理法獨立辨識：優先讀 process / processing；舊版資料若把處理法暫存在 region，也兼容常見處理法名稱。
-    const PROCESS_TERMS = /水洗|日曬|蜜處理|密處理|濕剝|乾剝|厭氧|雙重厭氧|乳酸|酵母|酒桶|二氧化碳|特殊發酵|水蜜/;
-    function getProcess(p){
-      const value = p.process || p.processing || (p.region && PROCESS_TERMS.test(p.region) ? p.region : "");
-      return String(value || "").trim();
-    }
     function fillFilters(){
-      [["country","country"],["roast","roast"]].forEach(([id,key])=>{
+      [["country","country"],["roast","roast"],["process","process"]].forEach(([id,key])=>{
         [...new Set(productsData.map(p=>p[key]).filter(Boolean))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$(id).appendChild(o)});
       });
-      [...new Set(productsData.map(getProcess).filter(Boolean))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$("process").appendChild(o)});
     }
     function renderProducts(){
       const q=$("search").value.trim().toLowerCase();
-      const list=productsData.filter(p=>(!q||[p.name,p.country,p.region,getProcess(p),p.roast,p.notes].join(" ").toLowerCase().includes(q))&&(!$('country').value||p.country===$('country').value)&&(!$('roast').value||p.roast===$('roast').value)&&(!$('process').value||getProcess(p)===$('process').value));
+      const list=productsData.filter(p=>(!q||[p.name,p.country,p.region,p.process,p.roast,p.notes].join(" ").toLowerCase().includes(q))&&(!$('country').value||p.country===$('country').value)&&(!$('roast').value||p.roast===$('roast').value)&&(!$('process').value||p.process===$('process').value));
       $("resultCount").textContent=`${list.length} 項商品`;
       $("products").innerHTML=list.length?list.map(p=>{
         const available=SPEC_OPTIONS.filter(s=>p.specs && p.specs[s.key]!==undefined && p.specs[s.key]!==null);
@@ -109,7 +102,7 @@
         selectedSpecs[p.id]=selected;
         const spec=available.find(x=>x.key===selected);
         const price=p.specs[selected];
-        return `<article class="product"><div class="product-art"><span class="product-tag">${esc(p.tag)}</span><div class="bean-bag"><div class="bean-label"><b>L'avventura<br>coffee</b><small>${esc(p.name)}</small></div></div></div><div class="product-body"><div class="origin">${esc(p.country)}${p.region?" · "+esc(p.region):""}</div><h3>${esc(p.name)}</h3><div class="notes">${esc(p.notes||"精選咖啡豆・依規格選擇喜愛的品項")}</div><div class="meta"><span>${esc(p.roast)}</span></div><label class="spec-label" for="spec-${esc(p.id)}">選擇商品規格</label><select class="spec-select" id="spec-${esc(p.id)}" onchange="changeSpec('${esc(p.id)}',this.value)">${available.map(s=>`<option value="${s.key}" ${s.key===selected?"selected":""}>${s.label}</option>`).join("")}</select><div class="price-panel"><div><div class="price">${money(price)}</div><small style="font-size:9px;color:var(--muted)">${spec.label}</small></div><div class="unit-note">${spec.unit}</div></div></div></article>`;
+        return `<article class="product"><div class="product-art"><span class="product-tag">${esc(p.tag)}</span><div class="bean-bag"><div class="bean-label"><b>L'avventura<br>coffee</b><small>${esc(p.name)}</small></div></div></div><div class="product-body"><div class="origin">${esc(p.country)}${p.region?" · "+esc(p.region):""}${p.process?" · "+esc(p.process):""}</div><h3>${esc(p.name)}</h3><div class="notes">${esc(p.notes||"精選咖啡豆・依規格選擇喜愛的品項")}</div><div class="meta"><span>${esc(p.roast)}</span></div><label class="spec-label" for="spec-${esc(p.id)}">選擇商品規格</label><select class="spec-select" id="spec-${esc(p.id)}" onchange="changeSpec('${esc(p.id)}',this.value)">${available.map(s=>`<option value="${s.key}" ${s.key===selected?"selected":""}>${s.label}</option>`).join("")}</select><div class="price-panel"><div><div class="price">${money(price)}</div><small style="font-size:9px;color:var(--muted)">${spec.label}</small></div><div class="unit-note">${spec.unit}</div></div></div></article>`;
       }).join(""):`<div class="empty">找不到符合條件的商品，試試其他篩選條件。</div>`;
     }
     function changeSpec(id,key){selectedSpecs[id]=key;renderProducts();}
