@@ -4,7 +4,7 @@ window.productsData = [
   {id:"id-ropona",name:"羅波納 G1",country:"印尼",region:"羅波納",process:"濕剝",roast:"中深焙",type:"咖啡豆",tag:"厚實飽滿",notes:"厚實的奶油巧克力，帶上淡淡的草本香，再用焦糖收尾",specs:{roasted:320,drip:380,coldbrew:450,green:220}},
   {id:"gt-goddess",name:"豐饒女神",country:"瓜地馬拉",region:"微微特南果",process:"水洗",roast:"中焙",type:"咖啡豆",tag:"酸甜平衡",notes:"淡淡花香帶上西洋梨的甜，在道出平衡的榛果",specs:{roasted:320,drip:380,coldbrew:450,green:230}},
   {id:"gt-jaguar-light",name:"美洲豹(淺中)",country:"瓜地馬拉",region:"微微特南果",process:"水洗",roast:"淺中焙",type:"咖啡豆",tag:"微微酸甜",notes:"橙皮葡萄柚的香氣，明亮的橘汁，淡淡的蜂蜜紅茶",specs:{roasted:320,drip:380,coldbrew:450,green:220}},
-  {id:"gt-jaguar-medium",name:"美洲豹(中)",country:"瓜地馬拉",region:"微微特南果",process:"水洗",roast:"中焙",type:"咖啡豆",tag:"平衡厚實",notes:"柚子皮帶上些微的杏仁奶油",specs:{roasted:320,drip:380,coldbrew:450,green:220}},
+  {id:"gt-jaguar-medium",name:"美洲豹(中)",country:"瓜地馬拉",region:"微微特南果",process:"水洗",roast:"中焙",type:"咖啡豆",tag:"平衡厚實",notes:"葡萄柚子皮，帶上些微的杏仁，核桃，奶油",specs:{roasted:320,drip:380,coldbrew:450,green:220}},
   {id:"th-strawberry",name:"草莓奶昔",country:"泰國",region:"清萊",process:"CO2高壓厭氧",roast:"淺焙",type:"咖啡豆",tag:"特殊風味",notes:"草莓醬香，入口草莓汁，尾韻奶昔",specs:{roasted:500,drip:460,coldbrew:570}},
   {id:"cr-blues",name:"布魯斯",country:"哥斯大黎加",region:"蒙塔諾莊園",process:"白密處理",roast:"淺中焙",type:"咖啡豆",tag:"厚實口感",notes:"莓果草本香，厚重的紅茶感，焦糖與奶油巧克力",specs:{roasted:420,drip:420,coldbrew:520}},
   {id:"et-tscnn",name:"COE指揮家",country:"衣索比亞",region:"耶加雪菲-沃卡.能客村",process:"水洗",roast:"淺焙",type:"咖啡豆",tag:"明亮花香",notes:"入口散發優雅白花香氣，蜂蜜般柔和甜韻貫穿杯中，明亮柑橘酸甜增添活潑層次，尾韻浮現清新的香草植物調性，風味細膩且平衡。",specs:{roasted:500,drip:450,coldbrew:560}},
